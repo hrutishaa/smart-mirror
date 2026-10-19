@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; }
+body {
+  background: #000;
+  color: #fff;
+  font-weight: 200;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  user-select: none;
+}
+.dim { color: rgba(255, 255, 255, 0.55); }
+.label { @apply text-xs uppercase tracking-[0.25em] dim; }
+.btn { @apply border border-white/30 rounded-full px-4 py-1.5 text-sm hover:bg-white hover:text-black transition-colors; }
+.input { @apply bg-transparent border-b border-white/30 py-1 outline-none focus:border-white w-full; }
+.fade-in { animation: fade 0.6s ease; }
+@keyframes fade { from { opacity: 0 } to { opacity: 1 } }
