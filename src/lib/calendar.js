@@ -4,7 +4,7 @@ import { load } from './store.js'
 // Minimal .ics reader. Handles folded lines, DTSTART with or without time,
 // and UTC times. Recurring rules are ignored.
 export function parseIcs(text) {
-  const lines = text.replace(/\r\n[ \t]/g, '').split(/\r?\n/)
+  const lines = text.replace(/(?:\r\n|\n|\r)[ \t]/g, '').split(/\r?\n/)
   const events = []
   let cur = null
   for (const line of lines) {
@@ -61,6 +61,7 @@ export async function getEvents() {
       if (r.ok) events = parseIcs(await r.text())
     } catch {}
   }
-  const list = events && events.length ? events : sample().filter((e) => e.start > new Date(Date.now() - 3600000))
-  return { events: list.filter((e) => e.start >= now).sort((a, b) => a.start - b.start).slice(0, 6), sample: !events }
+  const live = events && events.length ? events : null
+  const list = live || sample().filter((e) => e.start > new Date(Date.now() - 3600000))
+  return { events: list.filter((e) => e.start >= now).sort((a, b) => a.start - b.start).slice(0, 6), sample: !live }
 }
