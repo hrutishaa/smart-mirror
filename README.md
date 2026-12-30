@@ -1,10 +1,12 @@
 # Smart Mirror
 
+Live demo: https://hrutishaa.github.io/smart-mirror/
+
+[![CI](https://github.com/hrutishaa/smart-mirror/actions/workflows/ci.yml/badge.svg)](https://github.com/hrutishaa/smart-mirror/actions/workflows/ci.yml)
+
 A smart mirror UI I built to run on a Raspberry Pi behind a two-way mirror. It's a React app with
 widgets for the time, weather, calendar, news and reminders, a small voice assistant, and webcam hand
 tracking so you can use it without touching the glass.
-
-Live demo: https://hrutishaa.github.io/smart-mirror/
 
 ![Home screen](docs/home.png)
 
@@ -23,6 +25,17 @@ npm run dev
 `npm run build` makes a static build in `dist/`. `npm run check` serves that build, opens it in headless
 Chromium and runs through the widgets, page switching and assistant. It needs `npx playwright install
 chromium` once.
+
+## Running tests
+
+```
+npm test
+```
+
+That runs the unit tests with Vitest. They cover the calendar parser, weather and news fetching
+(with the network mocked), reminder storage, assistant commands, and a few widget helpers such as
+the clock greeting and compliment lines. GitHub Actions runs the same tests on push and pull
+request, then builds the app and runs `npm run check`.
 
 ## Widgets
 
