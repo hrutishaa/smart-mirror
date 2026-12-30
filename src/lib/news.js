@@ -11,6 +11,7 @@ const sample = [
 export async function getHeadlines() {
   try {
     const r = await fetch(config.newsUrl)
+    if (!r.ok) throw new Error(r.status)
     const j = await r.json()
     const items = (j.hits || []).map((h) => h.title).filter(Boolean)
     if (items.length) return { items, source: 'Hacker News' }

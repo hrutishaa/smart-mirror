@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { getEvents } from '../lib/calendar.js'
 
-function dayLabel(d) {
-  const t = new Date()
+export function dayLabel(d, now = new Date()) {
+  const t = new Date(now)
   t.setHours(0, 0, 0, 0)
   const diff = Math.round((new Date(d).setHours(0, 0, 0, 0) - t) / 86400000)
   if (diff === 0) return 'Today'

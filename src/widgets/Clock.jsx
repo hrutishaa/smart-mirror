@@ -10,6 +10,12 @@ export function greeting(h) {
   return 'Good night'
 }
 
+export function formatClock(now, hour24) {
+  const time = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', hour12: !hour24 })
+  const [hm, ampm] = time.trim().split(/\s+/)
+  return { hm, ampm: ampm || '', seconds: String(now.getSeconds()).padStart(2, '0') }
+}
+
 export default function Clock() {
   const [now, setNow] = useState(new Date())
   const [name] = useStored('name', config.name)
@@ -18,15 +24,14 @@ export default function Clock() {
     const t = setInterval(() => setNow(new Date()), 1000)
     return () => clearInterval(t)
   }, [])
-  const time = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', hour12: !h24 })
-  const [hm, ampm] = time.split(' ')
+  const { hm, ampm, seconds } = formatClock(now, h24)
   return (
     <div>
       <div className="text-lg dim">{now.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' })}</div>
       <div className="flex items-baseline gap-3">
         <span className="text-8xl font-thin tracking-tight tabular-nums">{hm}</span>
         {ampm && <span className="text-2xl dim">{ampm}</span>}
-        <span className="text-2xl dim tabular-nums">{String(now.getSeconds()).padStart(2, '0')}</span>
+        <span className="text-2xl dim tabular-nums">{seconds}</span>
       </div>
       <div className="text-2xl mt-2 font-light">{greeting(now.getHours())}{name ? ', ' + name : ''}.</div>
     </div>
